@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phủi Hà Nội</title>
+<meta name="description" content="Phủi Hà Nội: tìm sân, bắt kèo, ghép đội và chat với các đội bóng đá phủi ở Hà Nội.">
+<meta property="og:title" content="Phủi Hà Nội">
+<meta property="og:description" content="Tìm sân, bắt kèo, ghép đội đá phủi ở Hà Nội.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b7a43">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Phủi Hà Nội">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#2f8a44;--g2:#287a3a;--bg:#f2f5ef;--card:#fff;--tx:#14231a;--mut:#5b6b60;--pri:#1b7a43;--onpri:#fff;--acc:#f2b705;--onacc:#2a2100;--bd:#d9e1d6;--bad:#b3261e;--r:14px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#1d5a2d;--g2:#194f28;--bg:#0e1712;--card:#16231b;--tx:#eaf2ec;--mut:#9bb0a2;--pri:#3fbf72;--onpri:#06210f;--bd:#28392e;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--g1:#1d5a2d;--g2:#194f28;--bg:#0e1712;--card:#16231b;--tx:#eaf2ec;--mut:#9bb0a2;--pri:#3fbf72;--onpri:#06210f;--bd:#28392e;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:repeating-linear-gradient(90deg,var(--g1) 0 90px,var(--g2) 90px 180px);color:var(--tx);font:400 15px/1.45 "Be Vietnam Pro",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri);z-index:10}
+#wrap{max-width:560px;margin:0 auto;padding-bottom:90px;background:var(--bg);min-height:100vh;position:relative;z-index:1;box-shadow:0 0 50px rgba(0,0,0,.4)}
+#pitch{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#pitch *{fill:none;stroke:rgba(255,255,255,.4);stroke-width:4}
+.ball{position:fixed;font-size:54px;line-height:1;z-index:0;pointer-events:none;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35));animation:roll 14s linear infinite}
+@keyframes roll{to{transform:rotate(360deg)}}
+@media(max-width:760px){#pitch,.ball{display:none}}
+@media(prefers-reduced-motion:reduce){.ball{animation:none}}
+header{background:var(--pri);color:var(--onpri);padding:18px 18px 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-46px;top:-30px;width:150px;height:150px;border:3px solid rgba(255,255,255,.22);border-radius:50%}
+header::before{content:"";position:absolute;right:28px;top:-30px;width:3px;height:150px;background:rgba(255,255,255,.22)}
+h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+header p{margin:2px 0 0;font-size:13px;opacity:.85}
+main{padding:14px}
+.filters{display:flex;gap:8px;margin-bottom:12px}
+select,input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;width:100%}
+.filters select{flex:1}
+select:focus,input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card h3{margin:0;font-size:16px;font-weight:700}
+.sub{color:var(--mut);font-size:13px;margin:2px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);margin-left:4px;white-space:nowrap}
+.tag.bad{color:var(--bad);border-color:var(--bad)}
+.tag.dep{border-color:var(--acc)}
+.tag.ok{border-color:var(--pri);color:var(--pri)}
+.lnk{cursor:pointer}.lnk:hover{text-decoration:underline}
+h3.lnk{display:flex;align-items:center;gap:8px}
+.av{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;color:#fff;font-weight:800;font-size:28px;border:3px solid var(--card);flex:none}
+.av.s{width:34px;height:34px;font-size:15px;border-width:0}
+.cover{height:84px;border-radius:12px;background:linear-gradient(120deg,var(--pri),var(--acc));position:relative;margin-bottom:38px}
+.cover .av{position:absolute;left:14px;bottom:-32px}
+.sec{margin:16px 0 8px;font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gi{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--bg)}
+.gi img,.gi video{width:100%;height:100%;object-fit:cover}
+.gi .x{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:26px;height:26px;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.nt{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--bd);font-size:14px}.nt:first-of-type{border-top:0}
+#bell{position:absolute;right:14px;top:14px;z-index:2;background:rgba(255,255,255,.2);border:0;border-radius:50%;width:42px;height:42px;font-size:19px;cursor:pointer}
+#bn{position:absolute;top:-3px;right:-3px;background:var(--bad);color:#fff;border-radius:99px;font:700 11px/1 "Be Vietnam Pro",sans-serif;padding:3px 6px;font-style:normal}
+#bn[hidden]{display:none}
+.ck{margin:12px 0 4px;font-size:12px;color:var(--mut)}.ck label{display:flex;gap:8px;align-items:flex-start}.ck input{width:18px;height:18px;flex:none;padding:0}
+.btn:disabled{background:var(--bd);color:var(--mut);cursor:not-allowed}
+.opts{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.opt{display:block;text-align:left;text-decoration:none;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:13px 14px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+.th{display:flex;gap:12px;align-items:center;cursor:pointer}
+.msgs{display:flex;flex-direction:column;gap:6px;padding:8px 0 76px}
+.msg{max-width:80%;padding:8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--bd);align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+#auth{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto}#auth[hidden]{display:none}
+.hero{background:var(--pri);color:var(--onpri);padding:40px 24px 64px;text-align:center}.hero h1{font-size:30px}.hero p{margin:4px 0 0;opacity:.85}
+.ab{max-width:420px;margin:-40px auto 0;padding:0 16px 40px;position:relative}
+.sms{background:color-mix(in srgb,var(--acc) 22%,transparent);border:1px dashed var(--acc);border-radius:10px;padding:10px;font-size:13px;margin:10px 0}
+.sub-tabs{display:flex;gap:6px;margin-bottom:12px}.sub-tabs button{flex:1;padding:9px;border:1px solid var(--bd);background:var(--card);border-radius:10px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer}.sub-tabs button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.post .hd{display:flex;gap:10px;align-items:center;margin-bottom:8px}.post .hd .sub{margin:0}
+.pm{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:8px}.pm img,.pm video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.tagln{font-size:13px;color:var(--mut);margin:0 0 6px}
+.score{font-size:22px;font-weight:800;text-align:center;padding:10px;background:var(--bg);border-radius:10px;margin-top:6px}
+.rad{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);cursor:pointer}.rad input{width:18px;height:18px;padding:0;flex:none}
+.cmw{border-top:1px solid var(--bd);margin-top:10px;padding-top:8px}.cmt{display:flex;gap:8px;padding:6px 0;font-size:14px}.cmi{display:flex;gap:6px;margin-top:6px}.cmi input{flex:1;font-size:16px}
+.cbar{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:560px;bottom:calc(59px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);padding:8px 12px;display:flex;gap:8px;z-index:4}.cbar input{flex:1;font-size:16px;border-radius:99px}.cbar .btn{border-radius:99px}
+.th-h{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;margin-bottom:0}
+#cb{position:absolute;top:3px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:99px;font:700 10px/1 "Be Vietnam Pro",sans-serif;padding:2px 5px;font-style:normal}#cb[hidden]{display:none}
+.reps{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.reps .tag{margin-left:0}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.slot{border:1.5px dashed var(--pri);border-radius:10px;padding:7px 11px;background:transparent;color:var(--tx);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.slot b{display:block;font-weight:700}
+.slot.pending{border-style:solid;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,transparent);cursor:default}
+.slot.booked{border:1.5px solid var(--bd);color:var(--mut);background:var(--bg);text-decoration:line-through;cursor:default}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--pri);color:var(--onpri)}
+.btn.acc{background:var(--acc);color:var(--onacc)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn.rand{width:100%;margin-bottom:12px;background:var(--acc);color:var(--onacc);font-size:16px;padding:13px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.bar h2{margin:0;font-size:17px}
+nav{position:fixed;left:50%;width:100%;max-width:560px;transform:translateX(-50%);bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;position:relative;border:0;background:none;padding:10px 2px 9px;font:inherit;font-size:11px;font-weight:500;color:var(--mut);cursor:pointer}
+nav button span{display:block;font-size:20px;line-height:1.2}
+nav button.on{color:var(--pri);font-weight:700}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;border:1.5px dashed var(--bd);border-radius:var(--r)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
+.sheet h2{margin:0 0 12px;font-size:18px}
+.f{margin-bottom:10px}.f label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+.two{display:flex;gap:8px}.two>*{flex:1}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.acts .btn{flex:1;text-align:center;text-decoration:none;white-space:nowrap}
+.note{background:var(--bg);border:1px dashed var(--bd);border-radius:10px;padding:10px;font-size:13px;margin:10px 0}
+.stars{text-align:center;margin:8px 0 12px}
+.star{border:0;background:none;font-size:36px;line-height:1;color:var(--bd);cursor:pointer;padding:0 4px}.star.on{color:var(--acc)}
+.own{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}
+.own:first-of-type{border-top:0}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;z-index:60;display:none;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<svg id="pitch" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="40" width="1520" height="820"/><line x1="800" y1="40" x2="800" y2="860"/><circle cx="800" cy="450" r="120"/><rect x="40" y="250" width="200" height="400"/><rect x="40" y="350" width="80" height="200"/><rect x="1360" y="250" width="200" height="400"/><rect x="1480" y="350" width="80" height="200"/><path d="M240 360A100 100 0 0 1 240 540"/><path d="M1360 360A100 100 0 0 0 1360 540"/></svg>
+<span class="ball" style="left:8%;top:20%" aria-hidden="true">⚽</span><span class="ball" style="right:7%;top:56%;font-size:70px;animation-direction:reverse" aria-hidden="true">⚽</span><span class="ball" style="left:17%;bottom:9%;font-size:40px" aria-hidden="true">⚽</span><span class="ball" style="right:16%;top:12%;font-size:38px" aria-hidden="true">⚽</span>
+<div id="wrap">
+<header><button id="bell" data-act="bell" aria-label="Thông báo">🔔<i id="bn" hidden></i></button><h1>Phủi Hà Nội</h1><p>Tìm sân, bắt kèo, ghép đội đá phủi</p></header>
+<main id="app"></main>
+</div>
+<nav>
+<button data-act="tab:san"><span>🏟️</span>Sân</button>
+<button data-act="tab:keo"><span>⚽</span>Kèo</button>
+<button data-act="tab:comm"><span>🌐</span>Cộng đồng</button>
+<button data-act="tab:team"><span>👥</span>Team</button>
+<button data-act="tab:chat"><span>💬</span>Chat<i id="cb" hidden></i></button>
+<button data-act="tab:chu"><span>🔑</span>Chủ sân</button>
+</nav>
+<div id="toast"></div>
+<input type="file" id="fi" accept="image/*,video/*" multiple hidden>
+<input type="file" id="fa" accept="image/*" hidden>
+<input type="file" id="fe" accept="image/*" multiple hidden>
+<div id="auth" hidden></div>
+<div id="mdl"></div>
+<script>
+const DIST=["Ba Đình","Cầu Giấy","Đống Đa","Hà Đông","Hai Bà Trưng","Hoàng Mai","Long Biên","Nam Từ Liêm","Thanh Xuân"];
+const K="phui-hn-v1",SPIN_FEE=0;
+const seed=()=>({pitches:[],keo:[],teams:{},users:{},posts:[],verifs:[],reports:[],notifs:[],chats:{}});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.pitches)S=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast("Bộ nhớ trình duyệt đầy, hãy xóa bớt ảnh")}};
+let tab="san",fd="",ft="",ST=5,RF={},SP,SPT,CW=null;
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value.trim();
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=n=>Number(n).toLocaleString("vi-VN")+"đ";
+function dayLbl(i){const d=new Date();d.setDate(d.getDate()+Number(i));const p=x=>(x<10?"0":"")+x;return(i==0?"Hôm nay":i==1?"Ngày mai":"Ngày kia")+" "+p(d.getDate())+"/"+p(d.getMonth()+1)}
+const dayOpts=all=>(all?'<option value="">Ngày nào cũng được</option>':"")+[0,1,2].map(i=>`<option value="${i}">${dayLbl(i)}</option>`).join("");
+const distOpts=all=>(all?'<option value="">Tất cả quận</option>':"")+DIST.map(x=>`<option>${x}</option>`).join("");
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2400)}
+const pitchById=id=>S.pitches.find(p=>p.id==id);
+const keoById=id=>S.keo.find(k=>k.id==id);
+const nid=a=>a.reduce((m,x)=>Math.max(m,x.id),0)+1;
+const team=n=>{const t=S.teams[n]||(S.teams[n]={m:0,c:0,rs:0,rn:0});t.media=t.media||[];t.hist=t.hist||[];return t};
+function rep(n){const t=S.teams[n];if(!t||(!t.m&&!t.rn&&!t.c))return'<span class="tag">Đội mới</span>';
+ const cr=t.m?Math.min(100,Math.round(t.c/t.m*100)):(t.c?100:0);const nc=1-cr/100,uy=Math.round(100*(t.rn?0.6*nc+0.4*(t.rs/t.rn/5):nc));
+ return`<span class="tag">⭐ ${t.rn?(t.rs/t.rn).toFixed(1):"–"}/5${t.rn?" ("+t.rn+" lượt)":""}</span><span class="tag ${uy<70?"bad":"ok"}">🛡️ Uy tín ${uy}%</span><span class="tag ${cr>=20?"bad":""}">Hủy ${cr}%</span>`}
+const enc=encodeURIComponent;
+const atOf=(day,time)=>{const d=new Date();d.setDate(d.getDate()+Number(day));const[h,m]=String(time).split(":");d.setHours(+h,+m,0,0);return d.getTime()};
+const ck=(a,b)=>[a,b].sort().join("|");
+const notify=(to,o)=>S.notifs.push({id:Date.now()+Math.random(),to,t:Date.now(),r:0,...o});
+const myN=()=>S.notifs.filter(n=>n.to==S.me);
+const av=(n,s)=>{const h=[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%360,t=S.teams[n],im=t&&t.avatar;return`<span class="av${s?" s":""}" style="background:${im?`url(${im}) center/cover`:`hsl(${h} 45% 38%)`}">${im?"":esc(n.trim().slice(0,1).toUpperCase())}</span>`};
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open("phui",1);r.onupgradeneeded=()=>r.result.createObjectStore("v");r.onsuccess=()=>ok(r.result);r.onerror=no});
+const vPut=async(id,b)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction("v","readwrite");t.objectStore("v").put(b,id);t.oncomplete=ok;t.onerror=no})};
+const vGet=async id=>{const d=await idb();return new Promise(ok=>{const q=d.transaction("v").objectStore("v").get(id);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})};
+function loadVids(){document.querySelectorAll("video[data-vid]").forEach(async v=>{if(v.src)return;try{const b=await vGet(v.dataset.vid);if(b)v.src=URL.createObjectURL(b)}catch(e){}})}
+const shrink=(f,mx)=>new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,(mx||720)/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.7))};im.onerror=rej;im.src=u});
+const refresh=()=>{render();if($("mdl").innerHTML&&PROF)A.prof(enc(PROF))};
+function tickKick(){let ch=0;S.keo.forEach(k=>{if(k.st=="matched"&&k.by&&k.at<=Date.now()&&!k.asked){k.asked=1;[k.team,k.by.team].forEach(n=>notify(n,{type:"score",keo:k.id}));if([k.team,k.by.team].includes(S.me))toast("⏰ Đến giờ đá! Mở 🔔 để báo cáo tỷ số");ch=1}});if(ch){save();render()}}
+setInterval(tickKick,15000);
+function teamPage(n,own){const t=team(n),ps=S.posts.filter(p=>p.by==n||p.tag==n).slice().reverse();
+ return`<div class="cover">${av(n)}</div><h2 style="margin:0">${esc(n)}</h2><p class="sub">${esc(t.d||"Hà Nội")}${t.lv?" · Trình độ "+esc(t.lv):""}</p><div class="reps">${rep(n)}</div>${t.bio?`<p style="margin:10px 0 0">${esc(t.bio)}</p>`:""}
+ <div class="acts">${own?'<button class="btn ghost sm" data-act="editteam">✏️ Sửa trang đội</button><button class="btn ghost sm" data-act="ava">🖼️ Đổi ảnh đại diện</button><button class="btn sm" data-act="compose:1">📷 Đăng bài</button>':`<button class="btn sm" data-act="chat:${enc(n)}">💬 Nhắn tin</button>`}</div>
+ <h3 class="sec">Bài đăng</h3>${ps.map(postHtml).join("")||'<p class="sub">Chưa có bài đăng nào.</p>'}`}
+const viewTeam=()=>`<div class="card">${teamPage(S.me,true)}</div><div class="card"><p class="sub" style="margin:0 0 8px">Đăng nhập bằng ${esc(S.uid)}</p><button class="btn ghost" data-act="logout">Đăng xuất</button></div>`;
+function viewChat(){
+ if(CW){const m=S.chats[ck(S.me,CW)]||[];
+  return`<div class="bar th-h"><button class="btn ghost sm" data-act="chatback">‹ Quay lại</button><b class="lnk" data-act="prof:${enc(CW)}">${esc(CW)}</b><a class="btn ghost sm" href="tel:${esc(team(CW).ph||"")}">📞 Gọi</a></div><div class="msgs" id="msgs">${m.map(x=>`<div class="msg ${x.f==S.me?"me":""}">${esc(x.x)}</div>`).join("")||'<p class="sub" style="text-align:center">Hãy gửi lời chào đầu tiên.</p>'}</div><div class="cbar"><input id="mi" placeholder="Nhập tin nhắn..." maxlength="500" autocomplete="off"><button class="btn" data-act="send">Gửi</button></div>`}
+ const ts=Object.keys(S.chats).filter(k=>k.split("|").includes(S.me)).map(k=>({o:k.split("|").find(x=>x!=S.me),l:S.chats[k][S.chats[k].length-1]})).sort((a,b)=>b.l.t-a.l.t);
+ return(isAdmin()&&CT=="rv"?admTabs()+viewReview():(isAdmin()?admTabs():"")+'<div class="bar"><h2>Tin nhắn</h2></div>'+(ts.length?ts.map(x=>`<div class="card th" data-act="chat:${enc(x.o)}">${av(x.o,1)}<div><b>${esc(x.o)}</b><div class="sub">${x.l.f==S.me?"Bạn: ":""}${esc(x.l.x)}</div></div></div>`).join(""):'<div class="empty">Chưa có tin nhắn. Mở trang một đội và bấm “Nhắn tin” để bắt đầu.</div>'))}
+function nrow(n){if(n.type=="ruling")return`<div class="nt"><span class="av s" style="background:var(--pri)">⚖️</span><div>${esc(n.text)}</div></div>`;if(n.type=="ownerok")return`<div class="nt"><span class="av s" style="background:var(--pri)">🏟</span><div>${n.ok?"Admin đã duyệt tài khoản chủ sân của bạn. Bạn có thể đăng sân.":"Admin đã từ chối hồ sơ chủ sân của bạn."}</div></div>`;if(n.type=="comment")return`<div class="nt">${av(n.from,1)}<div><b class="lnk" data-act="prof:${enc(n.from)}">Đội ${esc(n.from)}</b> đã bình luận bài đăng của bạn: “${esc(n.text)}”</div></div>`;const k=keoById(n.keo);if(!k||(!k.by&&n.type!="accepted"))return"";
+ if(n.type=="accepted")return`<div class="nt">${av(n.from,1)}<div><b class="lnk" data-act="prof:${enc(n.from)}">Đội ${esc(n.from)}</b> đã nhận kèo ${esc(k.where)}, ${dayLbl(k.day)} ${esc(k.time)}. Vui lòng liên hệ SĐT <b>${esc(team(n.from).ph)}</b> để chốt thêm.<div class="acts"><button class="btn ghost sm" data-act="prof:${enc(n.from)}">Xem đội</button><button class="btn ghost sm" data-act="chat:${enc(n.from)}">💬 Nhắn tin</button><a class="btn ghost sm" href="tel:${esc(team(n.from).ph)}">📞 Gọi</a></div></div></div>`;
+ if(n.type=="cancel")return`<div class="nt"><span class="av s" style="background:var(--bad)">✖</span><div>Kèo <b>${esc(k.where)}, ${dayLbl(k.day)} ${esc(k.time)}</b> đã bị hủy. Lý do: <b>${esc(n.reason)}</b>. Báo cáo đang chờ admin xét duyệt.</div></div>`;
+ if(n.type=="verify")return`<div class="nt">${av(n.from,1)}<div>Đội <b>${esc(n.from)}</b> báo tỷ số <b>${esc(k.team)} ${k.sa} - ${k.sb} ${esc(k.by.team)}</b>. Có đúng không?<div class="acts"><button class="btn sm" data-act="verify:${k.id}">Xem và xác nhận</button></div></div></div>`;
+ if(n.type=="score")return`<div class="nt"><span class="av s" style="background:var(--acc);color:#000">⏰</span><div>Đã đến giờ đá kèo của <b>${esc(k.team)}</b> và <b>${esc(k.by.team)}</b>. Trận diễn ra thế nào?<div class="acts"><button class="btn sm" data-act="score:${k.id}">📝 Báo cáo tỷ số</button></div></div></div>`;
+ return`<div class="nt"><span class="av s" style="background:var(--pri)">✔</span><div>Đội <b>${esc(n.from)}</b> ${n.ok?"đã xác nhận tỷ số":"cho rằng tỷ số chưa đúng"}: ${esc(k.team)} ${k.sa} - ${k.sb} ${esc(k.by.team)}.${n.ok?" Kết quả đã lên trang của hai đội.":" Hãy liên hệ nhau để thống nhất."}</div></div>`}
+let kt="new",PEND=[],CAP="",PROF=null,EV=[],OV=[],PK="ev",OC={},CUR=null;
+const RS=["Đối bùng","Đội mình không đến đủ","Trùng lịch","Mưa to","Đối bạn không đến đủ"];
+const hm=at=>new Date(at).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"});
+const clash=(n,at,ex)=>S.keo.find(x=>x.id!=ex&&["matched","check"].includes(x.st)&&(x.team==n||(x.by&&x.by.team==n))&&Math.abs(x.at-at)<72e5);
+const bragged=k=>{const p=S.posts.find(x=>x.keo==k.id&&x.kind=="result");return!p||p.pub};
+const ago=t=>{const s=(Date.now()-t)/1e3;return s<60?"vừa xong":s<3600?Math.floor(s/60)+" phút trước":s<86400?Math.floor(s/3600)+" giờ trước":new Date(t).toLocaleDateString("vi-VN")};
+const rnd=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,"0")).join("");
+async function hashPw(p,salt){const te=new TextEncoder(),k=await crypto.subtle.importKey("raw",te.encode(p),"PBKDF2",false,["deriveBits"]),b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:te.encode(salt),iterations:100000,hash:"SHA-256"},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function migrate(){S.users=S.users||{};S.posts=S.posts||[];S.verifs=S.verifs||[];S.reports=S.reports||[];S.notifs=S.notifs||[];S.chats=S.chats||{};
+ S.users["0846619808"]={name:"Quản trị viên",team:"Quản trị viên",email:"",salt:"2a4fed65f2ce489e",hash:"fec6b5743ac38487c337acb066e5ed78aa450e9b63cfdbe4af908650eed62cc1",role:"admin"};team("Quản trị viên").ph="0846619808";
+ save()}
+async function boot(){await migrate();const u=S.users[S.uid];if(u){S.me=u.team;start()}else{S.me=null;authView("login")}}
+function start(){$("auth").hidden=true;tickKick();render()}
+function authView(m){const a=$("auth");a.hidden=false;a.scrollTop=0;if(m=="reg")setTimeout(()=>{const t=$("ovth");if(t)t.innerHTML=OV.map(x=>`<img src="${x.src}" alt="">`).join("")});
+ const hero='<div class="hero"><div style="font-size:44px">⚽</div><h1>Phủi Hà Nội</h1><p>Bắt kèo, đặt sân, ghép đội đá phủi</p></div>';
+ if(m=="login")a.innerHTML=hero+`<div class="ab"><div class="card"><h2 style="margin:0 0 12px">Đăng nhập</h2><div class="f"><label>Số điện thoại</label><input id="lp" type="tel" inputmode="numeric" maxlength="10" autocomplete="username"></div><div class="f"><label>Mật khẩu</label><input id="lw" type="password" autocomplete="current-password"></div><button class="btn" data-primary style="width:100%" data-act="dologin">Đăng nhập</button><p class="sub" style="text-align:center;margin:14px 0 0">Chưa có tài khoản? <b class="lnk" data-act="authto:reg">Đăng ký</b></p></div></div>`;
+ else if(m=="reg")a.innerHTML=hero+`<div class="ab"><div class="card"><h2 style="margin:0 0 12px">Đăng ký tài khoản</h2><div class="f"><label>Họ tên</label><input id="gn" autocomplete="name"></div><div class="f"><label>Tên đội</label><input id="gt" maxlength="30"></div><div class="f"><label>Số điện thoại</label><input id="gp" type="tel" inputmode="numeric" maxlength="10" autocomplete="username"></div><div class="f"><label>Mật khẩu (tối thiểu 6 ký tự)</label><input id="g1" type="password" autocomplete="new-password"></div><div class="f"><label>Nhập lại mật khẩu</label><input id="g2" type="password" autocomplete="new-password"></div><div class="f"><label>Email (nếu có)</label><input id="ge" type="email" autocomplete="email"></div><div class="f"><label>Bạn là</label><div class="two"><label class="rad"><input type="radio" name="rl" value="player" checked onchange="document.getElementById('ovb').hidden=true"> Cầu phủi</label><label class="rad"><input type="radio" name="rl" value="owner" onchange="document.getElementById('ovb').hidden=false"> Chủ sân</label></div></div><div id="ovb" class="note" hidden><b>Xác thực chủ sân</b><br>Gửi ít nhất 3 ảnh: ảnh sân, biển hiệu, giấy phép kinh doanh... Admin sẽ xem và duyệt tài khoản chủ sân của bạn.<div class="pm" id="ovth"></div><button class="btn ghost sm" style="margin-top:8px" data-act="pick:ov">📷 Thêm ảnh xác thực</button></div><div class="ck"><label><input type="checkbox" id="agree"> Tôi đồng ý để Phủi Hà Nội lưu và sử dụng số điện thoại, ảnh và thông tin tôi cung cấp cho việc vận hành dịch vụ.</label></div><button class="btn" data-primary style="width:100%;margin-top:8px" data-act="reg1">Đăng ký</button><p class="sub" style="text-align:center;margin:14px 0 0">Đã có tài khoản? <b class="lnk" data-act="authto:login">Đăng nhập</b></p></div></div>`;}
+function postHtml(p){const k=p.keo?keoById(p.keo):null,l=p.likes||[],
+ md=(p.media||[]).map(m=>m.k=="img"?`<img src="${m.src}" alt="">`:`<video data-vid="${m.id}" controls playsinline preload="metadata"></video>`).join("");
+ return`<div class="card post"><div class="hd">${av(p.by,1)}<div><b class="lnk" data-act="prof:${enc(p.by)}">${esc(p.by)}</b><p class="sub">${ago(p.t)} · ${p.pub?"🌐 Công khai":"👥 Trang đội"}</p></div>${p.by==S.me&&p.kind!="result"?`<button class="btn ghost sm" style="margin-left:auto" data-act="delp:${p.id}" aria-label="Xóa bài">✕</button>`:""}</div>
+ ${p.tag?`<p class="tagln">đã gắn thẻ <b class="lnk" data-act="prof:${enc(p.tag)}">${esc(p.tag)}</b> trong một kết quả trận đấu</p>`:""}
+ ${k&&k.by?`<div class="score">${esc(k.team)} ${k.sa} - ${k.sb} ${esc(k.by.team)}<div class="sub" style="font-weight:400">${esc(k.where)}</div></div>`:""}
+ ${p.text?`<p style="margin:8px 0 0;white-space:pre-wrap">${esc(p.text)}</p>`:""}${md?`<div class="pm">${md}</div>`:""}
+ <div class="acts"><button class="btn ghost sm" data-act="like:${p.id}">${l.includes(S.me)?"❤️":"🤍"} ${l.length}</button>${p.kind=="result"&&(p.by==S.me||p.tag==S.me)&&!p.pub?`<button class="btn acc sm" data-act="brag:${p.keo}">🏆 Khoe chiến tích</button>`:""}<button class="btn ghost sm" data-act="cm:${p.id}">💬 ${(p.comments||[]).length}</button></div>${OC[p.id]?cmHtml(p):""}</div>`}
+function cmHtml(p){return`<div class="cmw">${(p.comments||[]).map(c=>`<div class="cmt">${av(c.by,1)}<div><b class="lnk" data-act="prof:${enc(c.by)}">${esc(c.by)}</b> <span class="sub">${ago(c.t)}</span><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.x)}</div></div></div>`).join("")||'<p class="sub">Chưa có bình luận nào.</p>'}<div class="cmi"><input data-pid="${p.id}" placeholder="Viết bình luận..." maxlength="300" autocomplete="off"><button class="btn sm" data-act="cmsend">Gửi</button></div></div>`}
+function sendC(i){const id=+i.dataset.pid,x=i.value.trim();if(!x)return;const p=S.posts.find(q=>q.id==id);(p.comments=p.comments||[]).push({id:Date.now(),by:S.me,t:Date.now(),x});if(p.by!=S.me)notify(p.by,{type:"comment",from:S.me,post:id,text:x.slice(0,60)});save();refresh();const n=document.querySelector(`.cmw input[data-pid="${id}"]`);if(n)n.focus()}
+const isAdmin=()=>(S.users[S.uid]||{}).role=="admin";
+const pendingN=()=>S.reports.filter(r=>r.st=="pending").length+S.verifs.filter(v=>v.st=="pending").length;
+let CT="msg";
+const admTabs=()=>`<div class="sub-tabs"><button class="${CT=="msg"?"on":""}" data-act="ct:msg">Tin nhắn</button><button class="${CT=="rv"?"on":""}" data-act="ct:rv">Xét duyệt (${pendingN()})</button></div>`;
+function viewReview(){
+ const rs=S.reports.filter(r=>r.st=="pending").slice().reverse(),vs=S.verifs.filter(v=>v.st=="pending").slice().reverse();
+ const ph=(a,t,id)=>`<div class="pm">${a.map((m,i)=>`<img src="${m.src}" alt="Ảnh ${i+1}" data-act="zoom:${t}:${id}:${i}" style="cursor:zoom-in">`).join("")}</div>`;
+ return`<div class="bar"><h2>Báo cáo hủy kèo (${rs.length})</h2></div>`+(rs.map(r=>{const k=keoById(r.keo);if(!k||!k.by)return"";const a=k.team,b=k.by.team;
+  return`<div class="card"><div class="row"><div><h3>${esc(a)} và ${esc(b)}</h3><p class="sub">${esc(k.where)}, ${dayLbl(k.day)} ${esc(k.time)}</p></div><span class="tag bad">${esc(r.reason)}</span></div><p class="sub" style="margin-top:6px">Người báo cáo: <b>${esc(r.by)}</b> · ${ago(r.t)}</p>${r.note?`<p style="margin:6px 0 0;white-space:pre-wrap">${esc(r.note)}</p>`:""}${ph(r.photos,"rep",r.id)}<div class="acts"><button class="btn ghost sm" data-act="rule:${r.id}:0">Không trừ uy tín</button><button class="btn sm" data-act="rule:${r.id}:1">Trừ ${esc(a)}</button><button class="btn sm" data-act="rule:${r.id}:2">Trừ ${esc(b)}</button></div></div>`}).join("")||'<div class="empty">Không có báo cáo nào đang chờ.</div>')
+ +`<div class="bar" style="margin-top:18px"><h2>Xác thực chủ sân (${vs.length})</h2></div>`+(vs.map(v=>{const u=S.users[v.uid]||{};return`<div class="card"><h3>${esc(u.name||"")}</h3><p class="sub">Đội ${esc(v.team)} · SĐT ${esc(v.uid)} · ${ago(v.t)}</p>${ph(v.photos,"ver",v.id)}<div class="acts"><button class="btn ghost sm" data-act="vrule:${v.id}:0">Từ chối</button><button class="btn sm" data-act="vrule:${v.id}:1">Duyệt chủ sân</button></div></div>`}).join("")||'<div class="empty">Không có hồ sơ chủ sân nào đang chờ.</div>')}
+const viewComm=()=>`<div class="bar"><h2>Cộng đồng</h2><button class="btn acc sm" data-act="compose:1">+ Đăng bài</button></div>`+(S.posts.filter(p=>p.pub).slice().reverse().map(postHtml).join("")||'<div class="empty">Chưa có bài đăng công khai nào. Hãy là người đầu tiên.</div>');
+function parseLL(v){v=(v||"").trim();if(!v)return"";const m=v.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)$/);if(m)return m[1]+","+m[2];try{const u=new URL(v);if(u.protocol=="https:"&&/(^|\.)(google\.com|goo\.gl)$/.test(u.hostname))return u.href}catch(e){}return null}
+const mapQ=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const mapUrl=p=>p.ll?(p.ll.indexOf("http")==0?p.ll:mapQ(p.ll)):mapQ(p.name+", "+p.addr+", "+p.d+", Hà Nội");
+function kUrl(k){const p=S.pitches.find(p=>p.name.toLowerCase()==k.where.toLowerCase());return p?mapUrl(p):mapQ(k.where+", Hà Nội")}
+const depTag=p=>p.dep&&p.dep.on?"Cọc "+p.dep.pct+"%":"Không cọc";
+const fbar=()=>`<div class="filters"><select id="fd" aria-label="Quận">${distOpts(1)}</select><select id="ft" aria-label="Loại sân"><option value="">Mọi loại sân</option><option value="5">Sân 5</option><option value="7">Sân 7</option><option value="11">Sân 11</option></select></div>`;
+function slotHtml(p,s){const l=`<b>${dayLbl(s.day)}<br>${s.time}</b>`;
+ if(s.s=="free")return`<button class="slot" data-act="book:${p.id}:${s.id}">${l}${money(s.p)}</button>`;
+ return`<div class="slot ${s.s=="booked"?"booked":"pending"}">${l}${s.s=="booked"?"Đã kín":s.s=="hold"?"Chờ cọc":"Chờ chủ sân"}</div>`}
+function viewSan(){
+ const list=S.pitches.filter(p=>(!fd||p.d==fd)&&(!ft||p.t==ft));
+ if(!list.length)return fbar()+`<div class="empty">${S.pitches.length?"Chưa có sân nào khớp bộ lọc. Thử chọn quận khác nhé.":"Chưa có sân nào được đăng. Chủ sân hãy đăng ký tài khoản chủ sân để đăng sân."}</div>`;
+ return fbar()+list.map(p=>{
+  const free=p.slots.filter(s=>s.s=="free");
+  return`<div class="card"><div class="row"><div><h3>${esc(p.name)}</h3><p class="sub">${esc(p.addr)}, ${esc(p.d)}</p></div><div><span class="tag">Sân ${esc(p.t)}</span><span class="tag ${p.dep&&p.dep.on?"dep":""}">${depTag(p)}</span></div></div>
+  <div class="slots">${p.slots.length?p.slots.map(s=>slotHtml(p,s)).join(""):'<span class="sub">Sân chưa đăng giờ trống.</span>'}</div>
+  <p class="sub" style="margin-top:10px">${free.length} giờ còn trống${free.length?", từ "+money(Math.min(...free.map(s=>s.p))):""}</p>
+  <div class="acts"><a class="btn ghost sm" href="tel:${esc(p.ph)}">📞 Gọi sân</a><a class="btn ghost sm" href="${esc(mapUrl(p))}" target="_blank" rel="noopener">📍 ${p.ll?"Chỉ đường (đã ghim)":"Google Maps"}</a></div></div>`}).join("")}
+function viewKeo(){
+ const l=S.keo.filter(k=>(kt=="new"?k.st=="open":(k.team==S.me||(k.by&&k.by.team==S.me))&&k.st!="open")&&(!fd||k.d==fd)&&(!ft||k.t==ft)).reverse();
+ let h=`<div class="sub-tabs"><button class="${kt=="new"?"on":""}" data-act="kt:new">Kèo mới</button><button class="${kt=="mine"?"on":""}" data-act="kt:mine">Kèo đã nhận (${S.keo.filter(k=>(k.team==S.me||(k.by&&k.by.team==S.me))&&k.st!="open").length})</button></div><div class="bar"><h2>${kt=="new"?"Bảng kèo":"Kèo của tôi"}</h2><button class="btn acc sm" data-act="newkeo">+ Đăng kèo</button></div>${kt=="new"?'<button class="btn rand" data-act="rand">🎲 Quay tìm đối ngẫu nhiên</button>':""}`+fbar();
+ if(!l.length)return h+'<div class="empty">Chưa có kèo nào khớp. Hãy đăng kèo của bạn.</div>';
+ return h+l.map(k=>{
+  const mine=k.team==S.me||(k.by&&k.by.team==S.me),go=k.at<=Date.now(),ct=`<button class="btn ghost" data-act="contact:${k.id}">💬 Liên hệ / xem đối</button>`,act=k.st=="open"?(k.team==S.me?'<button class="btn ghost" disabled>Kèo của đội bạn</button>':`<button class="btn" data-act="takekeo:${k.id}">Nhận kèo</button>`):k.st=="matched"?ct+(go?(mine?`<button class="btn" data-act="score:${k.id}">📝 Báo cáo tỷ số</button>`:""):`<button class="btn ghost" data-act="cancelk:${k.id}">Hủy kèo</button>`):k.st=="check"?(k.rep==S.me?'<button class="btn ghost" disabled>⏳ Chờ đối xác nhận tỷ số</button>':mine?`<button class="btn" data-act="verify:${k.id}">Xem và xác nhận tỷ số</button>`:""):k.st=="dispute"?'<button class="btn ghost" disabled>⚠️ Đang tranh chấp tỷ số</button>':k.st=="done"?ct+`<button class="btn ghost" data-act="ratek:${k.id}">⭐ Đánh giá</button>`+(mine&&!bragged(k)?`<button class="btn acc" data-act="brag:${k.id}">🏆 Khoe chiến tích</button>`:""):`<button class="btn ghost" disabled>🚫 Đã hủy: ${esc(k.cancel?k.cancel.reason:"")}${(S.reports.find(x=>k.cancel&&x.id==k.cancel.rp)||{}).st=="pending"?" · chờ admin xét duyệt":""}</button>`;
+  return`<div class="card"><div class="row"><div><h3 class="lnk" data-act="prof:${enc(k.team)}">${av(k.team,1)} ${esc(k.team)}</h3><p class="sub">${esc(k.where)}${k.d?", "+esc(k.d):""}</p></div><div><span class="tag">Sân ${esc(k.t)}</span><span class="tag">${esc(k.lv)}</span></div></div>
+  <div class="reps">${rep(k.team)}</div>
+  <p style="margin:10px 0 4px"><b>${dayLbl(k.day)}, ${esc(k.time)}</b></p>${k.note?`<p class="sub">${esc(k.note)}</p>`:""}
+  ${k.by&&["matched","check","dispute","done"].includes(k.st)?`<p class="sub" style="margin-top:6px">✅ Đã chốt với <b class="lnk" data-act="prof:${enc(k.by.team)}">${esc(k.by.team)}</b></p>`:""}${k.st=="done"||k.st=="check"?`<p style="margin:6px 0 0"><b>Tỷ số: ${esc(k.team)} ${k.sa} - ${k.sb} ${esc(k.by.team)}${k.st=="check"?" (chờ xác nhận)":""}</b></p>`:""}
+  <div class="acts"><a class="btn ghost" href="${esc(kUrl(k))}" target="_blank" rel="noopener">📍 Bản đồ</a>${act}</div></div>`}).join("")}
+function ownRow(p,s){const dep=p.dep&&p.dep.on,d=(a,t,c)=>`<button class="btn ${c||""} sm" data-act="${a}:${p.id}:${s.id}">${t}</button>`;
+ const who=s.by?`<div class="sub">${esc(s.by.n)} · ${esc(s.by.ph)}</div>`:"";
+ const st=s.s=="free"?'<span class="sub">Còn trống</span>':s.s=="pending"?`<span>${d("ok",dep?"Giữ chỗ":"Xác nhận")} ${d("no","Từ chối","ghost")}</span>`:s.s=="hold"?`<span>${d("paid","Đã nhận cọc")} ${d("no","Hủy giữ","ghost")}</span>`:'<span class="tag">Đã xác nhận</span>';
+ return`<div class="own"><div><b>${dayLbl(s.day)}, ${s.time}</b><div class="sub">${money(s.p)}</div>${who}</div>${st}</div>`}
+function viewChu(){
+ const mine=S.pitches.filter(p=>p.own==S.uid),u=S.users[S.uid]||{};if(u.ost=="rejected")return`<div class="card"><h3>Hồ sơ chủ sân bị từ chối</h3><p class="sub">Admin chưa thể xác thực tài khoản của bạn. Hãy liên hệ admin để được hỗ trợ.</p></div>`;if(u.ost=="pending")return`<div class="card"><h3>Đang chờ admin xác thực</h3><p class="sub">Tài khoản chủ sân của bạn đã gửi ${(S.verifs.find(v=>v.uid==S.uid)||{photos:[]}).photos.length} ảnh xác thực. Sau khi admin duyệt, bạn mới đăng được sân.</p></div>`;
+ const h='<div class="bar"><h2>Sân của tôi</h2><button class="btn acc sm" data-act="newpitch">+ Đăng sân</button></div>';
+ if(!mine.length)return h+'<div class="empty">Bạn chưa đăng sân nào. Bấm “Đăng sân” để bắt đầu.</div>';
+ return h+mine.map(p=>`<div class="card"><div class="row"><div><h3>${esc(p.name)}</h3><p class="sub">${esc(p.addr)}, ${esc(p.d)}</p></div><div><span class="tag">Sân ${esc(p.t)}</span><span class="tag ${p.dep&&p.dep.on?"dep":""}">${depTag(p)}</span></div></div>
+ <div style="margin-top:8px">${p.slots.length?p.slots.map(s=>ownRow(p,s)).join(""):'<p class="sub">Chưa có giờ nào. Thêm giờ trống để người chơi đặt.</p>'}</div>
+ <div class="acts"><button class="btn ghost sm" data-act="newslot:${p.id}">+ Giờ trống</button><button class="btn ghost sm" data-act="dep:${p.id}">⚙️ Cài đặt cọc</button><button class="btn ghost sm" data-act="pin:${p.id}">${p.ll?"📍 Sửa vị trí":"📍 Ghim vị trí"}</button></div></div>`).join("")}
+function render(){
+ if(!S.me)return;
+ const ow=(S.users[S.uid]||{}).role=="owner";document.querySelector('nav [data-act="tab:chu"]').hidden=!ow;if(tab=="chu"&&!ow)tab="san";
+ $("app").innerHTML={san:viewSan,keo:viewKeo,comm:viewComm,chu:viewChu,team:viewTeam,chat:viewChat}[tab]();
+ const d=$("fd"),t=$("ft");
+ if(d){d.value=fd;d.onchange=()=>{fd=d.value;render()}}
+ if(t){t.value=ft;t.onchange=()=>{ft=t.value;render()}}
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.act=="tab:"+tab));
+ 
+ if($("msgs"))window.scrollTo(0,document.body.scrollHeight);
+ const nn=myN().filter(x=>!x.r&&x.type!="msg").length,mm=myN().filter(x=>!x.r&&x.type=="msg").length+(isAdmin()?pendingN():0),bn=$("bn"),cb=$("cb");bn.textContent=nn;bn.hidden=!nn;cb.textContent=mm;cb.hidden=!mm;loadVids()}
+function modal(h,lock){$("mdl").innerHTML=h?`<div class="ov"${lock?"":' data-act="close"'}><div class="sheet">${h}</div></div>`:"";loadVids()}
+function need(ids){for(const i of ids){if(!val(i)){$(i).focus();toast("Bạn nhập đủ thông tin nhé");return false}}return true}
+function okPhone(id){if(!/^0\d{9}$/.test(val(id))){$(id).focus();toast("Số điện thoại gồm 10 số, bắt đầu bằng 0");return false}return true}
+const stars=()=>[1,2,3,4,5].map(i=>`<button class="star ${i<=ST?"on":""}" data-act="star:${i}" aria-label="${i} sao">★</button>`).join("");
+function spin(){
+ const m=S.keo.filter(k=>k.st=="open"&&k.team!=S.me&&(!RF.d||k.d==RF.d)&&(!RF.t||k.t==RF.t)&&(RF.day===""||k.day==RF.day)&&(!RF.w||k.where.toLowerCase().includes(RF.w))&&(!RF.lv||k.lv==RF.lv));
+ if(!m.length){modal('<h2>Chưa có kèo khớp</h2><p class="sub">Không có kèo đang mở nào theo yêu cầu này. Thử nới bộ lọc, hoặc đăng kèo để đội khác tìm đến bạn.</p><div class="acts"><button class="btn ghost" data-act="rand">Đổi bộ lọc</button><button class="btn" data-act="newkeo">+ Đăng kèo</button></div>');return}
+ clearInterval(SP);clearTimeout(SPT);let i=0;
+ const tick=()=>modal(`<h2>🎲 Đang tìm đối...</h2><p style="font-size:20px;font-weight:800;margin:14px 0">${esc(m[i%m.length].team)}</p><p class="sub">${m.length} kèo khớp yêu cầu</p>`);
+ tick();SP=setInterval(()=>{i++;tick()},120);
+ SPT=setTimeout(()=>{clearInterval(SP);const k=m[Math.floor(Math.random()*m.length)];
+  modal(`<h2>Tìm được đối rồi! 🎉</h2><div class="card" style="margin:0 0 12px"><h3>${esc(k.team)}</h3><p class="sub">${esc(k.where)}, ${esc(k.d)}</p><div class="reps">${rep(k.team)}</div><p style="margin:8px 0 0"><b>${dayLbl(k.day)}, ${esc(k.time)}</b> · Sân ${esc(k.t)} · ${esc(k.lv)}</p></div><div class="acts"><button class="btn" data-act="takekeo:${k.id}">Nhận kèo này</button></div><div class="acts"><button class="btn ghost" data-act="respin">Quay lại</button><button class="btn ghost" data-act="close">Đóng</button></div>`)},1300)}
+const A={
+ tab(x){tab=x;CW=null;render();window.scrollTo(0,0)},
+ close(){clearInterval(SP);clearTimeout(SPT);PROF=null;modal("")},
+ book(pid,sid){const p=pitchById(pid),s=p.slots.find(x=>x.id==sid),d=p.dep&&p.dep.on;
+  modal(`<h2>Đặt ${esc(p.name)}</h2><p class="sub">${dayLbl(s.day)}, ${s.time} · ${money(s.p)}</p>${d?`<div class="note">Sân này yêu cầu cọc <b>${p.dep.pct}% (khoảng ${money(Math.round(s.p*p.dep.pct/100000)*1000)})</b>. Chủ sân sẽ liên hệ hướng dẫn cọc, app chưa thu tiền.${p.dep.note?"<br>"+esc(p.dep.note):""}</div>`:`<div class="note">Sân này không cần cọc. Gửi yêu cầu để chủ sân gọi xác nhận, hoặc bạn gọi thẳng ${esc(p.ph)}.</div>`}<div class="f"><label>Tên bạn / tên đội</label><input id="n" autocomplete="name"></div><div class="f"><label>Số điện thoại</label><input id="ph" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel"></div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn" data-act="dobook:${pid}:${sid}">Gửi yêu cầu đặt</button></div>`)},
+ dobook(pid,sid){if(!need(["n","ph"])||!okPhone("ph"))return;const p=pitchById(pid),s=p.slots.find(x=>x.id==sid);s.s="pending";s.by={n:val("n"),ph:val("ph")};save();modal("");render();toast(p.dep&&p.dep.on?"Đã gửi. Chủ sân sẽ liên hệ hướng dẫn cọc.":"Đã gửi. Chủ sân sẽ gọi xác nhận.")},
+ newkeo(){modal(`<h2>Đăng kèo</h2><p class="sub">Đăng kèo với tư cách <b>${esc(S.me)}</b></p><div class="f" style="margin-top:8px"><label>Sân đá</label><input id="where" placeholder="VD: Sân Bách Khoa"></div><div class="two f"><div><label>Quận</label><select id="d">${distOpts()}</select></div><div><label>Loại sân</label><select id="t"><option>5</option><option selected>7</option><option>11</option></select></div></div><div class="two f"><div><label>Ngày</label><select id="day">${dayOpts()}</select></div><div><label>Giờ đá</label><input id="time" type="time" value="20:00"></div></div><div class="f"><label>Trình độ</label><select id="lv"><option>Yếu</option><option selected>Trung bình</option><option>Khá</option></select></div><div class="f"><label>Ghi chú</label><textarea id="note" rows="2" placeholder="Chia tiền sân, giao lưu hay thi đấu..."></textarea></div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn" data-act="dokeo">Đăng kèo</button></div>`)},
+ dokeo(){if(!need(["where","time"]))return;const c=clash(S.me,atOf(val("day"),val("time")),0);if(c){toast("Đội bạn đã có kèo lúc "+hm(c.at)+", cần cách nhau ít nhất 2 giờ");return}S.keo.push({id:nid(S.keo),team:S.me,t:val("t"),where:val("where"),d:val("d"),day:val("day"),time:val("time"),at:atOf(val("day"),val("time")),lv:val("lv"),note:val("note"),ph:team(S.me).ph,st:"open"});save();modal("");render();toast("Đã đăng kèo")},
+ takekeo(id){const k=keoById(id);if(k.team==S.me){toast("Đây là kèo của đội bạn");return}const c1=clash(S.me,k.at,k.id);if(c1||clash(k.team,k.at,k.id)){toast(c1?"Đội bạn đã có kèo lúc "+hm(c1.at)+", cần cách kèo này ít nhất 2 giờ":"Đội đăng kèo đã có trận sát giờ này, không nhận được");return}modal(`<h2>Bạn có chắc chắn nhận kèo?</h2><div class="row lnk" data-act="prof:${enc(k.team)}"><span style="display:flex;align-items:center;gap:8px">${av(k.team,1)}<b>${esc(k.team)}</b></span><span class="sub">Xem thông tin đội ›</span></div><p class="sub">${esc(k.where)}, ${dayLbl(k.day)} ${esc(k.time)}</p><div class="reps">${rep(k.team)}</div><div class="ck"><label><input type="checkbox" onchange="document.getElementById('okb').disabled=!this.checked"> Tôi đảm bảo uy tín, sẽ có mặt đúng giờ và không bùng kèo.</label></div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn" id="okb" data-act="dotake:${id}" disabled>Xác nhận</button></div>`)},
+ dotake(id){const k=keoById(id),n=S.me;if(k.st!="open")return;if(clash(n,k.at,id)||clash(k.team,k.at,id)){toast("Kèo bị trùng hoặc sát giờ với trận khác, không thể nhận");return}kt="mine";k.st="matched";k.by={team:n,ph:team(n).ph};team(k.team).m++;team(n).m++;notify(k.team,{type:"accepted",keo:id,from:n});save();render();
+  modal(`<h2>Đã nhận kèo ✅</h2><p class="sub">${esc(k.team)} sẽ nhận được thông báo kèm số điện thoại của bạn để chốt thêm.</p><div class="opts"><button class="opt" data-act="prof:${enc(k.team)}">👥 Xem thông tin đối</button><button class="opt" data-act="chat:${enc(k.team)}">💬 Liên hệ trực tiếp trên app</button><a class="opt" href="tel:${esc(team(k.team).ph||k.ph)}">📞 Gọi điện</a></div><div class="acts"><button class="btn ghost" data-act="close">Đóng</button></div>`)},
+ cancelk(id){const k=keoById(id);EV=[];modal(`<h2>Hủy kèo</h2><p class="sub">${esc(k.where)}, ${dayLbl(k.day)} ${esc(k.time)}</p><div class="f" style="margin-top:10px"><label>Lý do hủy</label><div class="opts" style="margin:0">${RS.map(r=>`<label class="rad"><input type="radio" name="cr" value="${r}" onchange="document.getElementById('evs').hidden=false"> ${r}</label>`).join("")}</div></div><div id="evs" hidden><div class="note"><b>Xác minh</b><br>Hãy chụp ảnh bằng chứng (tại sân, tin nhắn, thời tiết...) và gửi lên để admin xét duyệt. Admin sẽ quyết định có trừ uy tín hay không, kể cả trường hợp đã cọc.<div class="pm" id="evth"></div><button class="btn ghost sm" style="margin-top:8px" data-act="pick:ev">📷 Chụp / chọn ảnh bằng chứng</button></div><div class="f"><label>Ghi chú (nếu có cọc, ghi rõ ai đã cọc và số tiền)</label><textarea id="evn" rows="2" maxlength="300"></textarea></div></div><div class="acts"><button class="btn ghost" data-act="close">Không hủy</button><button class="btn" data-act="docancel:${id}">Gửi báo cáo và hủy kèo</button></div>`)},
+ pick(w){PK=w;$("fe").click()},
+ ct(x){CT=x;render()},
+ zoom(t,id,i){const a=(t=="rep"?S.reports:S.verifs).find(x=>x.id==id).photos;modal(`<div style="text-align:right;margin-bottom:8px"><button class="btn ghost sm" data-act="close">Đóng</button></div><img src="${a[+i].src}" alt="" style="width:100%;border-radius:10px">`)},
+ rule(id,d){if(!isAdmin())return;const r=S.reports.find(x=>x.id==id),k=keoById(r.keo),a=k.team,b=k.by.team,w=d=="1"?a:d=="2"?b:"";r.st="done";r.dec=w?"Trừ uy tín "+w:"Không trừ uy tín";if(w)team(w).c++;[a,b].forEach(n=>notify(n,{type:"ruling",keo:k.id,text:"Admin đã xét duyệt báo cáo hủy kèo: "+r.dec+"."}));save();render();toast("Đã xử lý báo cáo")},
+ vrule(id,d){if(!isAdmin())return;const v=S.verifs.find(x=>x.id==id),u=S.users[v.uid];v.st=d=="1"?"approved":"rejected";u.ost=v.st;notify(v.team,{type:"ownerok",ok:d=="1"});save();render();toast(d=="1"?"Đã duyệt chủ sân":"Đã từ chối hồ sơ")},
+ cm(id){OC[id]=!OC[id];refresh()},
+ cmsend(){sendC(CUR.closest(".cmw").querySelector("input"))},
+ docancel(id){const k=keoById(id),r=document.querySelector("input[name=cr]:checked");if(!r){toast("Hãy chọn lý do hủy");return}if(!EV.length){toast("Hãy gửi ít nhất 1 ảnh bằng chứng để xác minh");return}
+  const rp={id:nid(S.reports),keo:id,by:S.me,reason:r.value,photos:EV,note:val("evn"),t:Date.now(),st:"pending"};S.reports.push(rp);k.st="cancelled";k.cancel={reason:r.value,rp:rp.id};EV=[];notify(k.team==S.me?k.by.team:k.team,{type:"cancel",keo:id,reason:rp.reason});save();modal("");render();toast("Đã gửi báo cáo, chờ admin xét duyệt")},
+ ratek(id){const k=keoById(id);ST=5;modal(`<h2>Đánh giá đội</h2><p class="sub">Chấm điểm chơi sạch: fair-play, đúng giờ, giữ lời.</p><div class="f" style="margin-top:10px"><label>Bạn đánh giá đội nào?</label><select id="who"><option>${esc(k.by.team)}</option><option>${esc(k.team)}</option></select></div><div id="stars" class="stars">${stars()}</div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn" data-act="dorate">Gửi đánh giá</button></div>`)},
+ star(i){ST=+i;$("stars").innerHTML=stars()},
+ dorate(){const t=team($("who").value);t.rs+=ST;t.rn++;save();modal("");render();toast("Cảm ơn bạn đã đánh giá")},
+ rand(){modal(`<h2>🎲 Quay tìm đối</h2><p class="sub">Chọn yêu cầu, app lọc các kèo đang mở rồi chọn ngẫu nhiên một đối cho bạn. Phí mỗi lượt quay: <b>${money(SPIN_FEE)}</b> (miễn phí giai đoạn đầu).</p><div class="f" style="margin-top:12px"><label>Khu vực</label><select id="rd">${distOpts(1)}</select></div><div class="two f"><div><label>Loại sân</label><select id="rt"><option value="">Bất kỳ</option><option>5</option><option>7</option><option>11</option></select></div><div><label>Ngày</label><select id="rday">${dayOpts(1)}</select></div></div><div class="f"><label>Tên sân (nếu muốn chọn sân)</label><input id="rw" placeholder="VD: Sân Bách Khoa"></div><div class="f"><label>Trình độ</label><select id="rl"><option value="">Bất kỳ</option><option>Yếu</option><option>Trung bình</option><option>Khá</option></select></div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn acc" data-act="dorand">Quay!</button></div>`)},
+ dorand(){RF={d:$("rd").value,t:$("rt").value,day:$("rday").value,w:val("rw").toLowerCase(),lv:$("rl").value};spin()},
+ respin(){spin()},
+ newpitch(){modal(`<h2>Đăng sân mới</h2><div class="f"><label>Tên sân</label><input id="name"></div><div class="f"><label>Địa chỉ</label><input id="addr"></div><div class="two f"><div><label>Quận</label><select id="d">${distOpts()}</select></div><div><label>Loại sân</label><select id="t"><option>5</option><option selected>7</option><option>11</option></select></div></div><div class="f"><label>Số điện thoại sân</label><input id="ph" type="tel" inputmode="numeric" maxlength="10"></div><div class="f"><label>Ghim vị trí (không bắt buộc)</label><input id="ll" placeholder="Dán link Google Maps hoặc tọa độ"></div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn" data-act="dopitch">Đăng sân</button></div>`)},
+ dopitch(){if(!need(["name","addr"])||!okPhone("ph"))return;const ll=parseLL(val("ll"));if(ll===null){toast("Vị trí không hợp lệ. Dán link Google Maps hoặc tọa độ.");return}S.pitches.push({id:nid(S.pitches),name:val("name"),addr:val("addr"),d:val("d"),t:val("t"),ph:val("ph"),ll:ll,own:S.uid,dep:{on:false,pct:30,note:""},slots:[]});save();modal("");render();toast("Đã đăng sân")},
+ newslot(pid){modal(`<h2>Thêm giờ trống</h2><div class="f"><label>Ngày</label><select id="day">${dayOpts()}</select></div><div class="two f"><div><label>Từ</label><input id="a" type="time" value="19:00"></div><div><label>Đến</label><input id="b" type="time" value="20:30"></div></div><div class="f"><label>Giá (đồng)</label><input id="p" type="number" inputmode="numeric" value="500000" step="10000" min="0"></div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn" data-act="doslot:${pid}">Thêm giờ</button></div>`)},
+ doslot(pid){if(!need(["a","b","p"]))return;const p=pitchById(pid);p.slots.push({id:nid(p.slots),day:Number(val("day")),time:val("a")+"-"+val("b"),p:Number(val("p")),s:"free"});save();modal("");render();toast("Đã thêm giờ trống")},
+ dep(pid){const p=pitchById(pid),d=p.dep||{on:false,pct:30,note:""};modal(`<h2>Cài đặt cọc: ${esc(p.name)}</h2><p class="sub">Chọn mức cọc khách phải đặt trước. Chọn “Không cần cọc” nếu khách chỉ cần gọi điện là đặt được.</p><div class="f" style="margin-top:10px"><label>Mức cọc</label><select id="dpct">${[[0,"Không cần cọc (gọi là đặt)"],[20,"Cọc 20% giá giờ đá"],[30,"Cọc 30% giá giờ đá"],[50,"Cọc 50% giá giờ đá"],[100,"Cọc 100% giá giờ đá"]].map(([v,t])=>`<option value="${v}" ${(d.on?d.pct:0)==v?"selected":""}>${t}</option>`).join("")}</select></div><div class="f"><label>Hướng dẫn cọc cho khách</label><textarea id="dnote" rows="2" placeholder="VD: Chủ sân sẽ nhắn cách cọc sau khi duyệt">${esc(d.note)}</textarea></div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn" data-act="dodep:${pid}">Lưu</button></div>`)},
+ dodep(pid){const p=pitchById(pid);const pct=+$("dpct").value;p.dep={on:pct>0,pct:pct||30,note:val("dnote")};save();modal("");render();toast(p.dep.on?"Đã bật yêu cầu cọc":"Đã tắt cọc, khách đặt không cần cọc")},
+ pin(pid){const p=pitchById(pid);modal(`<h2>Ghim vị trí ${esc(p.name)}</h2><p class="sub">Mở Google Maps, giữ vào đúng cổng sân, bấm Chia sẻ rồi dán link vào đây. Nếu đang đứng ở sân, bấm dùng vị trí hiện tại.</p><div class="f" style="margin-top:12px"><label>Link Google Maps hoặc tọa độ</label><input id="ll" value="${esc(p.ll||"")}" placeholder="https://maps.app.goo.gl/... hoặc 21.0045,105.8450"></div><div class="acts"><button class="btn ghost" data-act="gps">Dùng vị trí hiện tại</button></div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn" data-act="dopin:${pid}">Lưu vị trí</button></div>`)},
+ gps(){if(!navigator.geolocation){toast("Máy chưa hỗ trợ định vị");return}navigator.geolocation.getCurrentPosition(r=>{$("ll").value=r.coords.latitude.toFixed(6)+","+r.coords.longitude.toFixed(6);toast("Đã lấy vị trí hiện tại")},()=>toast("Không lấy được vị trí. Hãy cho phép định vị hoặc dán link."),{enableHighAccuracy:true,timeout:10000})},
+ dopin(pid){const v=parseLL(val("ll"));if(v===null){toast("Link không hợp lệ. Dán link Google Maps hoặc tọa độ.");return}const p=pitchById(pid);if(v)p.ll=v;else delete p.ll;save();modal("");render();toast(v?"Đã ghim vị trí":"Đã bỏ ghim")},
+ async dologin(){const p=val("lp"),u=S.users[p];if(!u||u.hash!=await hashPw($("lw").value,u.salt)){toast("Sai số điện thoại hoặc mật khẩu");return}S.uid=p;S.me=u.team;save();start();toast("Xin chào "+u.name)},
+ authto(m){authView(m)},
+ async reg1(){const n=val("gn"),t=val("gt"),p=val("gp"),w=$("g1").value,w2=$("g2").value,e=val("ge");
+  if(!n||!t||!p||!w||!w2){toast("Bạn nhập đủ họ tên, tên đội, SĐT và mật khẩu");return}
+  if(!/^0\d{9}$/.test(p)){toast("Số điện thoại gồm 10 số, bắt đầu bằng 0");return}
+  if(/[|:]/.test(t)){toast("Tên đội không dùng ký tự | hoặc :");return}
+  if(w.length<6){toast("Mật khẩu tối thiểu 6 ký tự");return}
+  if(w!=w2){toast("Mật khẩu nhập lại chưa khớp");return}
+  if(e&&!/^\S+@\S+\.\S+$/.test(e)){toast("Email chưa đúng định dạng");return}
+  if(S.users[p]){toast("Số điện thoại này đã đăng ký");return}
+  if(Object.values(S.users).some(u=>u.team.toLowerCase()==t.toLowerCase())||(S.teams[t]&&S.teams[t].ph)){toast("Tên đội đã có người dùng");return}
+  if(!document.getElementById("agree").checked){toast("Bạn cần đồng ý để tiếp tục");return}const r=document.querySelector("input[name=rl]:checked").value;if(r=="owner"&&OV.length<3){toast("Chủ sân cần gửi ít nhất 3 ảnh xác thực");return}
+  const salt=rnd();S.users[p]={name:n,team:t,email:e,salt,hash:await hashPw(w,salt),role:r,ost:r=="owner"?"pending":""};if(r=="owner"){S.verifs.push({id:nid(S.verifs),uid:p,team:t,photos:OV.slice(),t:Date.now(),st:"pending"});OV=[]}team(t).ph=p;S.uid=p;S.me=t;save();start();toast("Đăng ký thành công. Chào mừng bạn!")},
+ logout(){S.uid=null;S.me=null;tab="san";CW=null;PEND=[];modal("");save();authView("login")},
+ kt(x){kt=x;render()},
+ contact(id){const k=keoById(id),o=k.team==S.me?k.by.team:k.team;modal(`<h2>Liên hệ ${esc(o)}</h2><div class="opts"><button class="opt" data-act="prof:${enc(o)}">👥 Xem thông tin đối</button><button class="opt" data-act="chat:${enc(o)}">💬 Liên hệ trực tiếp trên app</button><a class="opt" href="tel:${esc(team(o).ph||"")}">📞 Gọi điện</a></div><div class="acts"><button class="btn ghost" data-act="close">Đóng</button></div>`)},
+ bell(){const l=myN().filter(n=>n.type!="msg").reverse();modal(`<h2>🔔 Thông báo</h2>${l.map(nrow).join("")||'<p class="sub">Chưa có thông báo.</p>'}<div class="acts"><button class="btn ghost" data-act="close">Đóng</button></div>`);l.forEach(n=>n.r=1);save();render()},
+ prof(n){n=decodeURIComponent(n);if(!S.teams[n])return;PROF=n;modal(`<div style="text-align:right;margin-bottom:8px"><button class="btn ghost sm" data-act="close">Đóng</button></div>`+teamPage(n,n==S.me))},
+ chat(n){n=decodeURIComponent(n);if(n==S.me){toast("Đây là đội của bạn");return}CW=n;tab="chat";S.notifs.forEach(x=>{if(x.type=="msg"&&x.to==S.me&&x.from==n)x.r=1});save();modal("");render();window.scrollTo(0,0)},
+ chatback(){CW=null;render()},
+ send(){const x=val("mi");if(!x||!CW)return;const k=ck(S.me,CW);(S.chats[k]=S.chats[k]||[]).push({f:S.me,x,t:Date.now()});S.notifs=S.notifs.filter(n=>!(n.type=="msg"&&n.to==CW&&n.from==S.me&&!n.r));notify(CW,{type:"msg",from:S.me,text:x.slice(0,60)});save();render();const i=$("mi");if(i)i.focus()},
+ editteam(){const t=team(S.me);modal(`<h2>Sửa trang đội</h2><div class="f"><label>Giới thiệu đội</label><textarea id="bio" rows="3" maxlength="240" placeholder="Đội hình, lối chơi, lịch đá hay gặp...">${esc(t.bio||"")}</textarea></div><div class="two f"><div><label>Khu vực</label><select id="ed">${distOpts()}</select></div><div><label>Trình độ</label><select id="el"><option>Yếu</option><option>Trung bình</option><option>Khá</option></select></div></div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn" data-act="dosaveteam">Lưu</button></div>`);$("ed").value=t.d||DIST[0];$("el").value=t.lv||"Trung bình"},
+ dosaveteam(){const t=team(S.me);t.bio=val("bio");t.d=$("ed").value;t.lv=$("el").value;save();modal("");render()},
+ compose(f){if(f){PEND=[];CAP=""}modal(`<h2>Bài đăng mới</h2><div class="f"><textarea id="cap" rows="3" maxlength="500" placeholder="Viết gì đó về đội bạn...">${esc(CAP)}</textarea></div>${PEND.length?`<div class="pm">${PEND.map((m,i)=>m.k=="img"?`<img src="${m.src}" alt="">`:`<div class="sub">🎬 Video ${i+1}</div>`).join("")}</div>`:""}<div class="acts"><button class="btn ghost sm" data-act="addm">📷 Thêm ảnh/video (${PEND.length}/6)</button></div><div class="ck"><label><input type="checkbox" id="pubp" checked> Đăng công khai lên Cộng đồng</label></div><div class="acts"><button class="btn ghost" data-act="close">Hủy</button><button class="btn" data-act="dopost">Đăng bài</button></div>`)},
+ addm(){CAP=$("cap").value;$("fi").click()},
+ dopost(){const x=val("cap");if(!x&&!PEND.length){toast("Hãy viết nội dung hoặc thêm ảnh/video");return}S.posts.push({id:nid(S.posts),by:S.me,t:Date.now(),text:x,media:PEND,pub:$("pubp").checked,likes:[]});PEND=[];CAP="";save();modal("");render();toast("Đã đăng bài")},
+ ava(){$("fa").click()},
+ delp(id){S.posts=S.posts.filter(p=>p.id!=id);save();refresh()},
+ like(id){const p=S.posts.find(x=>x.id==id),l=p.likes=p.likes||[],i=l.indexOf(S.me);i<0?l.push(S.me):l.splice(i,1);save();refresh()},
+ score(id){const k=keoById(id);modal(`<h2>Báo cáo tỷ số</h2><p class="sub">${esc(k.where)}, ${dayLbl(k.day)} ${esc(k.time)}</p><div class="two f" style="margin-top:12px"><div><label>${esc(k.team)}</label><input id="sa" type="number" inputmode="numeric" min="0" max="99" value="0"></div><div><label>${esc(k.by.team)}</label><input id="sb" type="number" inputmode="numeric" min="0" max="99" value="0"></div></div><p class="sub">Tỷ số chỉ được báo một lần và cần đội kia xác nhận.</p><div class="acts"><button class="btn ghost" data-act="close">Để sau</button><button class="btn" data-act="sc1:${id}">Tiếp tục</button></div>`)},
+ sc1(id){const k=keoById(id),a=parseInt(val("sa")),b=parseInt(val("sb"));if(isNaN(a)||isNaN(b)||a<0||b<0){toast("Nhập tỷ số hợp lệ");return}modal(`<h2>Bạn chắc chắn về tỷ số?</h2><div class="score">${esc(k.team)} ${a} - ${b} ${esc(k.by.team)}</div><p class="sub" style="margin-top:10px">Tỷ số chỉ được báo <b>một lần</b>, gửi rồi không sửa được. Đội kia sẽ xác nhận.</p><div class="acts"><button class="btn ghost" data-act="score:${id}">Xem lại</button><button class="btn" data-act="dosc:${id}:${a}:${b}">Chắc chắn, gửi tỷ số</button></div>`)},
+ dosc(id,a,b){const k=keoById(id);if(k.st!="matched")return;k.st="check";k.sa=+a;k.sb=+b;k.rep=S.me;notify(S.me==k.team?k.by.team:k.team,{type:"verify",keo:id,from:S.me});save();modal("");render();toast("Đã gửi tỷ số, chờ đội kia xác nhận")},
+ verify(id){const k=keoById(id);if(k.st!="check"||k.rep==S.me)return;modal(`<h2>Xác nhận tỷ số</h2><p class="sub">${esc(k.rep)} báo cáo:</p><div class="score">${esc(k.team)} ${k.sa} - ${k.sb} ${esc(k.by.team)}</div><div class="acts"><button class="btn ghost" data-act="vno:${id}">Không đúng</button><button class="btn" data-act="vyes:${id}">Đúng, xác nhận</button></div>`)},
+ vyes(id){const k=keoById(id);if(k.st!="check")return;k.st="done";S.posts.push({id:nid(S.posts),by:k.rep,tag:k.rep==k.team?k.by.team:k.team,kind:"result",keo:id,t:Date.now(),text:"",media:[],pub:false,likes:[]});notify(k.rep,{type:"result",keo:id,from:S.me,ok:1});save();modal("");render();toast("Đã xác nhận. Kết quả lên trang của hai đội.")},
+ vno(id){const k=keoById(id);if(k.st!="check")return;k.st="dispute";notify(k.rep,{type:"result",keo:id,from:S.me,ok:0});save();modal("");render();toast("Đã báo tỷ số chưa đúng")},
+ brag(id){const p=S.posts.find(x=>x.keo==id&&x.kind=="result");if(!p)return;p.pub=true;save();refresh();toast("Đã đăng chiến tích lên Cộng đồng")},
+ ok(pid,sid){const p=pitchById(pid),s=p.slots.find(x=>x.id==sid),dep=p.dep&&p.dep.on;s.s=dep?"hold":"booked";save();render();toast(dep?"Đã giữ chỗ. Liên hệ khách để hướng dẫn cọc.":"Đã xác nhận. Hãy gọi lại cho người đặt.")},
+ paid(pid,sid){pitchById(pid).slots.find(x=>x.id==sid).s="booked";save();render();toast("Đã xác nhận nhận cọc")},
+ no(pid,sid){const s=pitchById(pid).slots.find(x=>x.id==sid);s.s="free";delete s.by;save();render();toast("Giờ này đã trống lại")}
+};
+document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el||el.disabled)return;if(el.classList.contains("ov")&&e.target!==el)return;const p=el.dataset.act.split(":");CUR=el;if(A[p[0]])A[p[0]](...p.slice(1))});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="mi"){e.preventDefault();A.send()}else if(e.key=="Enter"&&e.target.tagName=="INPUT"&&e.target.closest(".cmw")){e.preventDefault();sendC(e.target)}else if(e.key=="Enter"&&!$("auth").hidden&&e.target.tagName=="INPUT"){const b=$("auth").querySelector("[data-primary]");if(b)b.click()}});
+$("fi").onchange=async e=>{for(const f of e.target.files){if(PEND.length>=6){toast("Tối đa 6 ảnh/video mỗi bài");break}
+ try{if(f.type.startsWith("image/"))PEND.push({k:"img",src:await shrink(f)});else if(f.type.startsWith("video/")){if(f.size>40e6){toast("Video tối đa 40MB");continue}const id="v"+Date.now()+Math.random().toString(36).slice(2,6);await vPut(id,f);PEND.push({k:"vid",id})}}catch(err){toast("Không tải được tệp này")}}
+ e.target.value="";A.compose()};
+$("fa").onchange=async e=>{const f=e.target.files[0];if(f){try{team(S.me).avatar=await shrink(f,200);save();refresh()}catch(err){toast("Không đổi được ảnh đại diện")}}e.target.value=""};
+$("fe").onchange=async e=>{const a=PK=="ev"?EV:OV;for(const f of e.target.files){if(a.length>=6){toast("Tối đa 6 ảnh");break}try{a.push({k:"img",src:await shrink(f)})}catch(x){toast("Không tải được ảnh này")}}e.target.value="";const t=$(PK+"th");if(t)t.innerHTML=a.map(m=>`<img src="${m.src}" alt="">`).join("")};
+boot();
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
